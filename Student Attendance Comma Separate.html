@@ -1,0 +1,211 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Attendance Comma Separate</title>
+<style>
+body{font-family:Arial;max-width:950px;margin:auto;padding:20px}
+textarea{width:100%;height:240px;font-size:16px}
+button{padding:10px 16px;margin:5px;font-size:15px}
+#out{
+    width:100%;
+    min-height:180px;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    word-break:break-word;
+}
+label{display:block;margin-top:10px}
+</style>
+</head>
+<body>
+
+<h2>Student Attendance Comma Separate</h2>
+<h2>Prepared By Sujeet Kr Jha</h2>
+
+
+<textarea id="inp" placeholder="Paste names here..."></textarea><br>
+
+<button onclick="findR()">Find Roll Numbers</button>
+
+<label>
+<input type="checkbox" id="debug">
+Debug Mode
+</label>
+
+<textarea id="out"
+          readonly
+          style="width:100%;
+                 height:180px;
+                 white-space:pre-wrap;
+                 overflow-wrap:break-word;
+                 font-size:16px;">
+</textarea>
+
+<script>
+const students = [{"enroll": "0126AL241001", "name": "Aashu Kumar"}, {"enroll": "0126AL241002", "name": "Abhishek Pal"}, {"enroll": "0126AL241003", "name": "Abhishek Shukla"}, {"enroll": "0126AL241004", "name": "Aditya Kumar"}, {"enroll": "0126AL241005", "name": "Aditya Verma"}, {"enroll": "0126AL241006", "name": "Ajay Singh"}, {"enroll": "0126AL241007", "name": "Akash Singh"}, {"enroll": "0126AL241008", "name": "Akshat Baghel"}, {"enroll": "0126AL241009", "name": "Alex Benjamin"}, {"enroll": "0126AL241010", "name": "Amrita Chourasiya"}, {"enroll": "0126AL241011", "name": "Anand Sharma"}, {"enroll": "0126AL241012", "name": "Anand Singh"}, {"enroll": "0126AL241013", "name": "Aniket Kushwaha"}, {"enroll": "0126AL241014", "name": "Anjali Kauraik"}, {"enroll": "0126AL241015", "name": "Anjali Sonare"}, {"enroll": "0126AL241016", "name": "Ankit Sharma"}, {"enroll": "0126AL241017", "name": "Anmol Tripathi"}, {"enroll": "0126AL241018", "name": "Anshika Kesharwani"}, {"enroll": "0126AL241019", "name": "Anshika Parihar"}, {"enroll": "0126AL241021", "name": "Anushka Malviya"}, {"enroll": "0126AL241022", "name": "Anushka Raghuwanshi"}, {"enroll": "0126AL241023", "name": "Anya Tomar"}, {"enroll": "0126AL241024", "name": "Apurvi Agrawal"}, {"enroll": "0126AL241026", "name": "Arnav Singh"}, {"enroll": "0126AL241027", "name": "Arpit Sharma"}, {"enroll": "0126AL241028", "name": "Arpit Sharma"}, {"enroll": "0126AL241029", "name": "Arpita Suneriya"}, {"enroll": "0126AL241030", "name": "Atharva Rajput"}, {"enroll": "0126AL241031", "name": "Atul Tiwari"}, {"enroll": "0126AL241032", "name": "Avni Rawat"}, {"enroll": "0126AL241033", "name": "Ayush"}, {"enroll": "0126AL241034", "name": "Bharti Dhadse"}, {"enroll": "0126AL241035", "name": "Charu Bisen"}, {"enroll": "0126AL241036", "name": "Daksh Sahni"}, {"enroll": "0126AL241037", "name": "Devanshu Mehra"}, {"enroll": "0126AL241038", "name": "Dhananjay Chouhan"}, {"enroll": "0126AL241039", "name": "Diyansh Yadav"}, {"enroll": "0126AL241040", "name": "Divyanshi Kinkar"}, {"enroll": "0126AL241041", "name": "Gaurav Kushwaha"}, {"enroll": "0126AL241042", "name": "Gopal Krishna Pandey"}, {"enroll": "0126AL241043", "name": "Hana Nafees Abbasi"}, {"enroll": "0126AL241044", "name": "Hanshpriya Dhakad"}, {"enroll": "0126AL241045", "name": "Haresh Kushwaha"}, {"enroll": "0126AL241046", "name": "Harsh Chandel"}, {"enroll": "0126AL241048", "name": "Himanshu Singh"}, {"enroll": "0126AL241049", "name": "Jatin Pawar"}, {"enroll": "0126AL241050", "name": "Jayant Baniya"}, {"enroll": "0126AL241051", "name": "Jitesh Verma"}, {"enroll": "0126AL241052", "name": "Kanak Durge"}, {"enroll": "0126AL241053", "name": "Kanak Goyal"}, {"enroll": "0126AL241054", "name": "Khilesh Baghel"}, {"enroll": "0126AL241056", "name": "Kratika Mishra"}, {"enroll": "0126AL241057", "name": "Kushagra Malviya"}, {"enroll": "0126AL241058", "name": "Mahak Ahirwar"}, {"enroll": "0126AL241059", "name": "Manish Mehra"}, {"enroll": "0126AL241060", "name": "Mayank Chouhan"}, {"enroll": "0126AL241061", "name": "Mitali Singh"}, {"enroll": "0126AL241062", "name": "Mohammad Arif Zaidi"}, {"enroll": "0126AL241063", "name": "Mohit Goswami"}, {"enroll": "0126AL241064", "name": "Mousam Lilhare"}, {"enroll": "0126AL241066", "name": "Muskan Paul"}, {"enroll": "0126AL241068", "name": "Nasir Khan"}, {"enroll": "0126AL241069", "name": "Niharika Baghel"}, {"enroll": "0126AL241070", "name": "Nitin Patel"}, {"enroll": "0126AL241071", "name": "Niyati Lakhanlal Raghuwanshi"}, {"enroll": "0126AL241072", "name": "Ojas Mishra"}, {"enroll": "0126AL241074", "name": "Om Verma"}, {"enroll": "0126AL241075", "name": "Palak Chouhan"}, {"enroll": "0126AL241076", "name": "Palak Vishwakarma"}, {"enroll": "0126AL241077", "name": "Piyush Vaish"}, {"enroll": "0126AL241078", "name": "Pooja Bedre"}, {"enroll": "0126AL241080", "name": "Prabal Choubey"}, {"enroll": "0126AL241082", "name": "Pranjal Narwariya"}, {"enroll": "0126AL241083", "name": "Prashant Sahu"}, {"enroll": "0126AL241084", "name": "Pratham Shrivastava"}, {"enroll": "0126AL241085", "name": "Pratibha Deshmukh"}, {"enroll": "0126AL241086", "name": "Prince Sadarang"}, {"enroll": "0126AL241087", "name": "Priyank Rajput"}, {"enroll": "0126AL241088", "name": "Priyanka Tiwari"}, {"enroll": "0126AL241089", "name": "Priyanshi Sisodiya"}, {"enroll": "0126AL241090", "name": "Priyanshu Singh"}, {"enroll": "0126AL241091", "name": "Raefeen Bano"}, {"enroll": "0126AL241092", "name": "Raj Mishra"}, {"enroll": "0126AL241093", "name": "Rajeev Kumar"}, {"enroll": "0126AL241094", "name": "Rashi Jain"}, {"enroll": "0126AL241095", "name": "Reetika Dhaneshwar"}, {"enroll": "0126AL241096", "name": "Rinki Pathak"}, {"enroll": "0126AL241097", "name": "Rishabh Sahu"}, {"enroll": "0126AL241098", "name": "Rishi Bhashkar Tripathi"}, {"enroll": "0126AL241099", "name": "Ritika Thakur"}, {"enroll": "0126AL241100", "name": "Riya Singh"}, {"enroll": "0126AL241101", "name": "Rudra Pratap Singh"}, {"enroll": "0126AL241102", "name": "Rudransh Singh Parmar"}, {"enroll": "0126AL241104", "name": "Sagar Shrivastava"}, {"enroll": "0126AL241105", "name": "Sakshi Gavhade"}, {"enroll": "0126AL241106", "name": "Saloni Bisen"}, {"enroll": "0126AL241107", "name": "Saloni Verma"}, {"enroll": "0126AL241108", "name": "Sameeksha Sharma"}, {"enroll": "0126AL241109", "name": "Samriddhi Sen"}, {"enroll": "0126AL241110", "name": "Shahbaz Mansoori"}, {"enroll": "0126AL241111", "name": "Shambhavi Mishra"}, {"enroll": "0126AL241112", "name": "Shivam Patel"}, {"enroll": "0126AL241113", "name": "Shivam Singh"}, {"enroll": "0126AL241114", "name": "Shivansh Nema"}, {"enroll": "0126AL241115", "name": "Shivanshu Pandey"}, {"enroll": "0126AL241116", "name": "Shourya Samari"}, {"enroll": "0126AL241117", "name": "Shreyansh Dubey"}, {"enroll": "0126AL241118", "name": "Shreyansh Swarnkar"}, {"enroll": "0126AL241119", "name": "Shruchita Sharma"}, {"enroll": "0126AL241120", "name": "Shubham Raj"}, {"enroll": "0126AL241121", "name": "Siddarth Patel"}, {"enroll": "0126AL241122", "name": "Siddhant Chaturvedi"}, {"enroll": "0126AL241123", "name": "Sneha Odukle"}, {"enroll": "0126AL241124", "name": "Sneha Purwar"}, {"enroll": "0126AL241125", "name": "Snehal Mishra"}, {"enroll": "0126AL241126", "name": "Somvi Bhairam"}, {"enroll": "0126AL241127", "name": "Srajal Gour"}, {"enroll": "0126AL241129", "name": "Sumit Barskar"}, {"enroll": "0126AL241130", "name": "Sushil Mehra"}, {"enroll": "0126AL241131", "name": "Tanish Sarathe"}, {"enroll": "0126AL241132", "name": "Tanu Jadon"}, {"enroll": "0126AL241133", "name": "Trisha Pandey"}, {"enroll": "0126AL241134", "name": "Umar Khan"}, {"enroll": "0126AL241135", "name": "Vansh Tamrakar"}, {"enroll": "0126AL241136", "name": "Vikram Haldar"}, {"enroll": "0126AL241138", "name": "Yuvraj Patel"}, {"enroll": "0126AL241139", "name": "Zikran Ahmad"}, {"enroll": "0126AL253D01", "name": "Aadarsh Pandey"}, {"enroll": "0126AL253D02", "name": "Altaf Husain"}, {"enroll": "0126AL253D03", "name": "Beauti Kumari Singh"}, {"enroll": "0126AL253D04", "name": "Devansh Dehariya"}, {"enroll": "0126AL253D05", "name": "Dhiraj Ghidode"}, {"enroll": "0126AL253D06", "name": "Ghanshyam"}, {"enroll": "0126AL253D07", "name": "Imamuddin"}, {"enroll": "0126AL253D08", "name": "Jeetendra Das"}, {"enroll": "0126AL253D09", "name": "Karan"}, {"enroll": "0126AL253D10", "name": "Kratika Kahar"}, {"enroll": "0126AL253D11", "name": "Mohit Mishra"}, {"enroll": "0126AL253D12", "name": "Nafis Ahmad"}, {"enroll": "0126AL253D13", "name": "Pankaj Chakrawarti"}, {"enroll": "0126AL253D14", "name": "Prashant Barmase"}, {"enroll": "0126AL253D15", "name": "Rajeev Verma"}, {"enroll": "0126AL253D16", "name": "Rohan Kumre"}, {"enroll": "0126AL253D17", "name": "Rohit Kumar"}, {"enroll": "0126AL253D18", "name": "Sarvesh Sejwar"}, {"enroll": "0126AL253D19", "name": "Saumya Soni"}, {"enroll": "0126AL253D20", "name": "Surendra Kumar Ray"}, {"enroll": "0126AL253D21", "name": "Vishal Pawar"}];
+
+function clean(s){
+ return s.toLowerCase()
+ .replace(/[^a-z ]/g,' ')
+ .replace(/\s+/g,' ')
+ .trim();
+}
+
+function firstName(s){
+ return clean(s).split(' ')[0];
+}
+
+function roll(en){
+ let d = en.match(/D\d+$/i);
+ if(d) return d[0].toUpperCase();
+ return String(parseInt(en.slice(-3),10));
+}
+
+function lev(a,b){
+ const m=a.length,n=b.length;
+ const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+ for(let i=0;i<=m;i++) dp[i][0]=i;
+ for(let j=0;j<=n;j++) dp[0][j]=j;
+
+ for(let i=1;i<=m;i++){
+   for(let j=1;j<=n;j++){
+      let c=a[i-1]===b[j-1]?0:1;
+      dp[i][j]=Math.min(
+        dp[i-1][j]+1,
+        dp[i][j-1]+1,
+        dp[i-1][j-1]+c
+      );
+   }
+ }
+ return dp[m][n];
+}
+
+function similarity(a,b){
+ let d=lev(a,b);
+ return 1 - d/Math.max(a.length,b.length,1);
+}
+
+function findBest(q){
+ q=clean(q);
+
+ // 1. exact full match
+ for(const s of students){
+   if(clean(s.name)===q){
+      return {type:'match',student:s,reason:'Exact Full Match'};
+   }
+ }
+
+ // 2. exact first-name unique
+ let firstMatches=[];
+ for(const s of students){
+   if(firstName(s.name)===firstName(q)){
+      firstMatches.push(s);
+   }
+ }
+
+ if(firstMatches.length===1){
+    return {type:'match',student:firstMatches[0],reason:'Unique First Name'};
+ }
+
+ // 3. surname/contains match
+ for(const s of students){
+   let sn=clean(s.name);
+   if(sn.includes(q) || q.includes(sn)){
+      return {type:'match',student:s,reason:'Contains Match'};
+   }
+ }
+
+ // 4. strong fuzzy match only
+ let best=null;
+ let bestScore=0;
+
+ for(const s of students){
+    let sc=similarity(q, clean(s.name));
+    if(sc>bestScore){
+       bestScore=sc;
+       best=s;
+    }
+ }
+
+ // high confidence only
+ if(bestScore >= 0.88){
+    return {type:'match',student:best,reason:'High Confidence Fuzzy'};
+ }
+
+ // ambiguous
+ if(firstMatches.length>1){
+    return {type:'ambiguous',matches:firstMatches};
+ }
+
+ return {type:'notfound'};
+}
+
+function findR(){
+ const debug=document.getElementById('debug').checked;
+
+ const names=document.getElementById('inp').value
+ .split(/\n|,/)
+ .map(x=>x.trim())
+ .filter(Boolean);
+
+ let nums=[];
+ let dvals=[];
+ let notFound=[];
+ let ambiguous=[];
+ let dbg=[];
+
+ for(const n of names){
+    const res=findBest(n);
+
+    if(res.type==='match'){
+       const r=roll(res.student.enroll);
+
+       if(/^D/i.test(r)) dvals.push(r);
+       else nums.push(parseInt(r,10));
+
+       if(debug){
+         dbg.push(`${n} → ${res.student.name} → ${r} (${res.reason})`);
+       }
+    }
+    else if(res.type==='ambiguous'){
+       let opts=res.matches.map(x=>`${roll(x.enroll)} - ${x.name}`).join('\n');
+       ambiguous.push(`${n}:\n${opts}`);
+    }
+    else {
+       notFound.push(n);
+    }
+ }
+
+ nums=[...new Set(nums)].sort((a,b)=>a-b);
+ dvals=[...new Set(dvals)].sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
+
+ let all=[...nums.map(String),...dvals];
+
+ let out=all.join(', ') + "\n\nCount: " + all.length;
+
+ if(notFound.length){
+   out += "\n\nNot Found:\n" + notFound.join("\n");
+ }
+
+ if(ambiguous.length){
+   out += "\n\nMultiple Matches:\n" + ambiguous.join("\n\n");
+ }
+
+ if(debug){
+   out += "\n\nDebug:\n" + dbg.join("\n");
+ }
+
+ document.getElementById('out').value=out;
+}
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js');
+}
+</script>
+</body>
+</html>
