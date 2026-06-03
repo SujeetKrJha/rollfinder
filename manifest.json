@@ -1,7 +1,7 @@
 {
   "name": "Student Roll Finder",
   "short_name": "RollFinder",
-  "start_url": "./Student Attendance Comma Separate.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
